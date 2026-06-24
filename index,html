@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hukum Ikhfa' | Nun Sakinah & Tanwin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',Arial,sans-serif; background:#eef2f0; padding:15px; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+        .box { max-width:1000px; width:100%; background:#fff; border-radius:12px; padding:30px 35px; box-shadow:0 2px 16px rgba(0,0,0,0.06); }
+        h1 { color:#0b3d2e; font-size:24px; font-weight:700; }
+        .sub { color:#5a7a6a; font-size:14px; margin:4px 0 10px; }
+        .line { height:2px; width:50px; background:#b8923b; border-radius:4px; margin:8px 0 16px; }
+
+        .input-wrap { background:#f7faf8; border-radius:10px; padding:24px; text-align:center; margin:10px 0; border:1px solid #e4ece8; }
+        .input-wrap input { padding:12px 18px; border:1.5px solid #d5e0da; border-radius:8px; font-size:15px; width:70%; max-width:300px; outline:none; }
+        .input-wrap input:focus { border-color:#1b7a5e; }
+
+        .btn { padding:12px 32px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#0f4c3a; color:#fff; }
+        .btn:hover { background:#1a5f4a; }
+        .btn-gold { background:#b8923b; }
+        .btn-gold:hover { background:#a07e2e; }
+        .btn-outline { background:transparent; color:#1b7a5e; border:1.5px solid #d0dfd7; }
+        .btn-outline:hover { background:#f0f7f4; }
+        .btn-sm { padding:8px 18px; font-size:12px; }
+        .hidden { display:none !important; }
+
+        .badge { background:#eaf3ef; padding:6px 18px; border-radius:20px; font-weight:600; font-size:14px; display:inline-block; margin-bottom:12px; color:#0b3d2e; }
+
+        .card { background:#f7faf8; padding:14px 18px; border-radius:10px; margin:8px 0; border-left:3px solid #b8923b; }
+        .card.green { border-left-color:#1b7a5e; }
+        .card h3 { font-size:15px; color:#0b3d2e; margin-bottom:4px; }
+        .card p { color:#2a453a; line-height:1.6; font-size:14px; }
+        .notis { background:#fcf7ed; padding:8px 14px; border-radius:8px; font-size:13px; border-left:3px solid #b8923b; margin-top:6px; }
+
+        .huruf-besar { font-size:22px; font-weight:700; color:#0f4c3a; letter-spacing:4px; background:#eaf3ef; padding:8px 16px; border-radius:40px; display:inline-block; }
+        .kata { background:#f7faf8; padding:10px; border-radius:10px; font-size:14px; font-weight:600; text-align:center; border:1.5px dashed #d0dfd7; }
+        .kata span { color:#b8923b; }
+
+        .section-title { font-size:14px; font-weight:700; padding:6px 16px; border-radius:20px; display:inline-block; margin:14px 0 6px; }
+        .section-title.green { background:#eaf3ef; color:#0b3d2e; border:1px solid #cde0d6; }
+        .section-title.gold { background:#fcf7ed; color:#6d5a2b; border:1px solid #e8dcc8; }
+        .section-title .badge2 { font-size:10px; color:#fff; padding:2px 10px; border-radius:20px; margin-left:6px; }
+        .section-title.green .badge2 { background:#1b7a5e; }
+        .section-title.gold .badge2 { background:#b8923b; }
+
+        .grid-head { display:grid; grid-template-columns:40px 40px 1fr 1.2fr; gap:6px; background:#0b3d2e; color:#fff; font-weight:600; padding:6px 8px; border-radius:8px 8px 0 0; font-size:11px; text-transform:uppercase; margin-top:4px; }
+        .grid-head.gold { background:#6d5a2b; }
+        .grid-body { display:grid; grid-template-columns:40px 40px 1fr 1.2fr; gap:0px 6px; background:#fff; border:1px solid #e4ece8; border-top:none; border-radius:0 0 8px 8px; }
+        .grid-body .row { display:contents; }
+        .grid-body .row .col { padding:6px 8px; border-bottom:1px solid #f0f5f2; display:flex; align-items:center; background:#fafdfb; font-size:13px; }
+        .grid-body .row .col .arab { font-size:18px; direction:rtl; font-family:'Times New Roman',serif; color:#1a3d30; font-weight:600; }
+        .grid-body .row .col .no { font-weight:600; color:#8aa89a; font-size:11px; }
+        .grid-body .row .col .huruf2 { font-weight:700; font-size:16px; color:#0f4c3a; }
+        .grid-body .row .col .baca { color:#4d6b5e; font-size:11px; background:#eef4f1; padding:2px 10px; border-radius:20px; display:inline-block; }
+
+        @media (max-width:700px) {
+            .grid-head { display:none; }
+            .grid-body { display:block; border-radius:8px; border:1px solid #e4ece8; }
+            .grid-body .row { display:block; border-bottom:1px solid #e4ece8; padding:8px 10px; background:#fff; }
+            .grid-body .row .col { display:flex; padding:3px 0; border-bottom:none; background:transparent; gap:6px; flex-wrap:wrap; }
+            .grid-body .row .col .no { min-width:26px; }
+            .grid-body .row .col .arab { font-size:16px; }
+        }
+
+        .quiz-item { background:#f7faf8; border-radius:10px; padding:14px 18px; margin-bottom:10px; border:1px solid #e4ece8; }
+        .quiz-item .q { font-weight:600; font-size:15px; color:#0b3d2e; margin-bottom:8px; }
+        .opt { display:block; padding:10px 16px; margin:4px 0; background:#fff; border-radius:8px; border:1.5px solid #e4ece8; cursor:pointer; font-weight:500; color:#1f3b30; font-size:14px; }
+        .opt:hover { border-color:#8ab3a0; background:#f4faf7; }
+        .opt.sel { border-color:#0f4c3a; background:#ddeee6; }
+
+        /* SIJIL TANPA PENSIJIL & TANDATANGAN */
+        .sijil { background:#fff; border:2px solid #0b3d2e; border-radius:12px; padding:30px 35px; text-align:center; margin:18px 0; }
+        .sijil .sijil-header { display:flex; justify-content:space-between; border-bottom:2px solid #0b3d2e; padding-bottom:10px; margin-bottom:14px; font-size:11px; font-weight:600; color:#5a7a6a; text-transform:uppercase; letter-spacing:0.5px; }
+        .sijil .sijil-title { font-size:22px; font-weight:700; color:#0b3d2e; text-transform:uppercase; letter-spacing:1px; }
+        .sijil .sijil-subtitle { font-size:13px; color:#5a7a6a; margin-bottom:12px; }
+        .sijil .sijil-divider { width:50px; height:2px; background:#b8923b; margin:0 auto 14px; }
+        .sijil .sijil-nama-label { font-size:11px; color:#5a7a6a; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+        .sijil .sijil-nama { font-size:26px; font-weight:700; color:#0b3d2e; margin:4px 0 12px; padding:4px 0; border-bottom:2px dashed #d0dfd7; display:inline-block; }
+        .sijil .sijil-markah-wrap { display:flex; justify-content:center; gap:30px; margin:14px 0; flex-wrap:wrap; }
+        .sijil .sijil-markah-wrap .item { text-align:center; }
+        .sijil .sijil-markah-wrap .item .label { font-size:11px; color:#5a7a6a; text-transform:uppercase; font-weight:600; }
+        .sijil .sijil-markah-wrap .item .value { font-size:28px; font-weight:700; color:#0b3d2e; }
+        .sijil .sijil-markah-wrap .item .value.gold { color:#b8923b; }
+        .sijil .sijil-status { font-size:16px; font-weight:700; padding:6px 24px; border-radius:6px; display:inline-block; margin:6px 0 10px; }
+        .sijil .sijil-status.lulus { background:#eaf3ef; color:#1b7a5e; border:2px solid #1b7a5e; }
+        .sijil .sijil-status.gagal { background:#fce4e4; color:#b13e3e; border:2px solid #b13e3e; }
+        /* FOOTER HANYA TARIKH */
+        .sijil .sijil-footer { margin-top:14px; padding-top:12px; border-top:1px solid #e4ece8; text-align:center; font-size:12px; color:#5a7a6a; }
+
+        @media (max-width:600px) {
+            .sijil { padding:20px 16px; }
+            .sijil .sijil-markah-wrap { gap:16px; }
+            .sijil .sijil-nama { font-size:20px; }
+            .sijil .sijil-markah-wrap .item .value { font-size:22px; }
+        }
+
+        .footer { margin-top:24px; font-size:12px; color:#8aa89a; text-align:center; border-top:1px solid #e4ece8; padding-top:14px; }
+        .flex { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; justify-content:center; }
+
+        @media print {
+            body { background:#fff; padding:0; }
+            .box { box-shadow:none; padding:20px; }
+            .btn, .flex, .footer, #kuizNav, #kuizContainer { display:none !important; }
+            .sijil { border:2px solid #0b3d2e; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <!-- ========== PAGE 1: WELCOME ========== -->
+    <div id="pageWelcome">
+        <h1>🕌 Hukum Ikhfa'</h1>
+        <p class="sub">Sila masukkan nama anda untuk memulakan pembelajaran.</p>
+        <div class="line"></div>
+        <div class="input-wrap">
+            <p style="font-weight:500; margin-bottom:10px;">👤 Masukkan nama anda:</p>
+            <input type="text" id="namaInput" placeholder="Nama penuh" />
+            <br><br>
+            <button class="btn" onclick="masukBelajar()">Teruskan</button>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 2: BELAJAR ========== -->
+    <div id="pageBelajar" class="hidden">
+        <div class="badge" id="namaDisplay">👤 </div>
+        <h1>15 Contoh Ikhfa' dari Al-Quran</h1>
+        <div class="line" style="width:50px;"></div>
+
+        <div class="card green">
+            <h3>📘 Apa Itu Ikhfa'?</h3>
+            <p><b>Ikhfa'</b> = menyamarkan bunyi <b>Nun Mati (نْ)</b> atau <b>Tanwin</b> apabila bertemu <b>15 huruf Ikhfa'</b>. Dengung <b>2 harakat</b>.</p>
+            <div class="notis">⚠️ <b>ب (Ba)</b> dan <b>م (Mim)</b> BUKAN huruf Ikhfa'!</div>
+        </div>
+
+        <div class="card">
+            <h3>🔤 15 Huruf Ikhfa'</h3>
+            <div class="huruf-besar">ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</div>
+        </div>
+
+        <div class="card">
+            <h3>📝 Kata Kunci</h3>
+            <div class="kata">
+                <span>صِفْ</span> <span>ذَا</span> <span>ثَنَا</span> <span>كَمْ</span> <span>جَادَ</span>
+                <span>شَخْصٌ</span> <span>قَدْ</span> <span>سَمَا</span> <span>دُمْ</span> <span>طَيِّبًا</span>
+                <span>زِدْ</span> <span>فِي</span> <span>ثُقَّى</span> <span>ضَعْ</span> <span>ظَالًا</span>
+            </div>
+        </div>
+
+        <!-- BAHAGIAN 1: NUN SAKINAH -->
+        <div style="margin-top:16px; border-top:2px solid #d0dfd7; padding-top:4px;"></div>
+        <div class="section-title green">🟢 BAHAGIAN 1: 15 Contoh NUN SAKINAH (نْ) <span class="badge2">Nun Mati</span></div>
+        <div style="font-size:12px; color:#5a7a6a; margin-bottom:4px;">Nun Sakinah = Nun Mati (نْ) yang bertemu huruf Ikhfa'</div>
+        <div class="grid-head"><div>Bil</div><div>Huruf</div><div>Ayat</div><div>Cara Baca</div></div>
+        <div class="grid-body" id="nunRows"></div>
+
+        <!-- BAHAGIAN 2: TANWIN -->
+        <div style="margin-top:18px; border-top:2px solid #d0dfd7; padding-top:4px;"></div>
+        <div class="section-title gold">🟡 BAHAGIAN 2: 15 Contoh TANWIN (ـًـ, ـٍـ, ـٌـ) <span class="badge2">Tanwin</span></div>
+        <div style="font-size:12px; color:#5a7a6a; margin-bottom:4px;">Tanwin = Fathatain (ـً), Kasratain (ـٍ), Dhammatain (ـٌ)</div>
+        <div class="grid-head gold"><div>Bil</div><div>Huruf</div><div>Ayat</div><div>Cara Baca</div></div>
+        <div class="grid-body" id="tanwinRows"></div>
+
+        <div class="flex">
+            <button class="btn btn-gold" onclick="mulaiKuiz()">🧠 Mula Kuiz</button>
+            <button class="btn btn-outline btn-sm" onclick="balikWelcome()">← Kembali</button>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 3: KUIZ ========== -->
+    <div id="pageKuiz" class="hidden">
+        <div class="badge" id="namaDisplayKuiz">👤 </div>
+        <h1 style="font-size:20px;">Kuiz 10 Soalan</h1>
+        <p class="sub">Setiap soalan = 5 markah. Jumlah = 50 markah.</p>
+        <div class="line" style="width:40px;"></div>
+
+        <div id="kuizContainer"></div>
+
+        <div id="kuizNav" style="margin-top:10px;">
+            <button class="btn" onclick="nextSoalan()" id="btnNext">Seterusnya →</button>
+        </div>
+
+        <div id="kuizResult" class="hidden">
+            <!-- SIJIL TANPA PENSIJIL -->
+            <div class="sijil" id="sijil">
+                <div class="sijil-header">
+                    <span>Modul Tajwid Asas</span>
+                    <span>Hukum Ikhfa'</span>
+                </div>
+                <div class="sijil-title">🎓 Sijil Pencapaian</div>
+                <div class="sijil-subtitle">Pembelajaran Hukum Ikhfa' (Nun Sakinah & Tanwin)</div>
+                <div class="sijil-divider"></div>
+                <div class="sijil-nama-label">Diberikan kepada:</div>
+                <div class="sijil-nama" id="sijilNama">-</div>
+                <div class="sijil-markah-wrap">
+                    <div class="item">
+                        <div class="label">Markah</div>
+                        <div class="value gold" id="sijilMarkah">0</div>
+                        <div style="font-size:11px; color:#5a7a6a;">/ 50</div>
+                    </div>
+                    <div class="item">
+                        <div class="label">Jawapan Betul</div>
+                        <div class="value" id="sijilBetul">0</div>
+                        <div style="font-size:11px; color:#5a7a6a;">/ 10 soalan</div>
+                    </div>
+                </div>
+                <div class="sijil-status" id="sijilStatus">-</div>
+                <div class="sijil-footer">
+                    <span style="font-weight:600;">Tarikh:</span> <span id="sijilTarikh"></span>
+                </div>
+            </div>
+
+            <div class="flex" style="justify-content:center; gap:10px;">
+                <button class="btn btn-outline btn-sm" onclick="ulangKuiz()">🔄 Ulang Kuiz</button>
+                <button class="btn btn-outline btn-sm" onclick="balikBelajar()">← Kembali</button>
+            </div>
+        </div>
+
+        <div style="margin-top:10px;">
+            <button class="btn btn-outline btn-sm" onclick="balikBelajar()">← Kembali ke Modul</button>
+        </div>
+    </div>
+
+    <div class="footer">© 2026 · Modul Tajwid Asas · Hukum Ikhfa'</div>
+</div>
+
+<script>
+    // ============================================================
+    // DATA NUN SAKINAH (15 contoh)
+    // ============================================================
+    var nun = [
+        ['ص','مِنْ صَلْصَالٍ','Min-ṣalṣāl'],
+        ['ذ','وَأَنْذِرْهُمْ','Wa-andzirhum'],
+        ['ث','مِنْ ثَمَرَةٍ','Min-thamarah'],
+        ['ك','مَنْ كَانَ','Man-kāna'],
+        ['ج','إِنْ جَاءَكُمْ','In-jā\'akum'],
+        ['ش','مَنْ شَاءَ اللَّهُ','Man-syā\'allāh'],
+        ['ق','مِنْ قَبْلِهِمْ','Min-qablihim'],
+        ['س','مِنْ سُلَالَةٍ','Min-sulālah'],
+        ['د','أَنْدَادًا','Andādā'],
+        ['ط','مِنْ طِينٍ','Min-ṭīn'],
+        ['ز','تَنْزِيلٌ','Tanzīl'],
+        ['ف','مِنْ فَضْلِ اللَّهِ','Min-faḍlillāh'],
+        ['ت','مِنْ تُرَابٍ','Min-turāb'],
+        ['ض','مَنْ ضَلَّ','Man-ḍalla'],
+        ['ظ','يَنْظُرُونَ','Yanẓurūn']
+    ];
+
+    // ============================================================
+    // DATA TANWIN (15 contoh)
+    // ============================================================
+    var tanwin = [
+        ['ص','رِيحًا صَرْصَرًا','Riiḥan-ṣarṣarā'],
+        ['ذ','مِنْ ذَهَبٍ','Min-dzahabin'],
+        ['ث','وَالْأُنْثَى','Wal-unthā'],
+        ['ك','كِتَابًا كَرِيمًا','Kitāban-karīmā'],
+        ['ج','خَلْقًا جَدِيدًا','Khalqan-jadīdā'],
+        ['ش','غَفُورٌ شَكُورٌ','Ghafūrun-syakūr'],
+        ['ق','قَوْمًا قَرِيبًا','Qawman-qarībā'],
+        ['س','قَوْمًا سُوءًا','Qawman-sū\'ā'],
+        ['د','وَكَأْسًا دِهَاقًا','Wa-ka\'san-dihāqā'],
+        ['ط','صَعِيدًا طَيِّبًا','Ṣa\'īdan-ṭayyibā'],
+        ['ز','صَعِيدًا زَلَقًا','Ṣa\'īdan-zalaqā'],
+        ['ف','خَالِدًا فِيهَا','Khālidan-fīhā'],
+        ['ت','جَنَّاتٍ تَجْرِي','Jannātin-tajrī'],
+        ['ض','وَكُلًّا ضَرَبْنَا','Wa-kullan-ḍarabnā'],
+        ['ظ','ظِلًّا ظَلِيلًا','Zhillan-ẓalīlā']
+    ];
+
+    // ============================================================
+    // SOALAN KUIZ (10 SOALAN)
+    // ============================================================
+    var soal = [
+        ['Apakah maksud Ikhfa\'?','Menyamarkan bunyi','Menjelaskan bunyi','Memasukkan bunyi','Menukar bunyi',0],
+        ['Berapa harakat dengungan Ikhfa\'?','1','2','3','4',1],
+        ['Berapa jumlah huruf Ikhfa\'?','10','12','15','28',2],
+        ['Huruf manakah TERMASUK Ikhfa\'?','ص (Shod)','ب (Ba)','م (Mim)','ي (Ya)',0],
+        ['Huruf manakah BUKAN Ikhfa\'?','ف (Fa)','ق (Qaf)','ك (Kaf)','ب (Ba)',3],
+        ['Contoh TANWIN untuk huruf ص?','رِيحًا صَرْصَرًا','مِنْ صَلْصَالٍ','صَعِيدًا','مِنْ صِرَاطٍ',0],
+        ['Contoh NUN SAKINAH untuk huruf ك?','كِتَابًا كَرِيمًا','مَنْ كَانَ','مِنْ كُلِّ','كُلًّا',1],
+        ['Contoh TANWIN untuk huruf ج?','خَلْقًا جَدِيدًا','إِنْ جَاءَكُمْ','مِنْ جَنَّاتٍ','جَنَّاتٍ',0],
+        ['Contoh NUN SAKINAH untuk huruf ش?','غَفُورٌ شَكُورٌ','مَنْ شَاءَ اللَّهُ','مِنْ شَرِّ','شِهَابٌ',1],
+        ['Nun Mati bertemu huruf Ikhfa\' dibaca?','Jelas','Samar dengan dengung','Dengung tanpa samar','Masuk huruf',1]
+    ];
+
+    // ============================================================
+    // VARIABEL
+    // ============================================================
+    var nama = "";
+    var skrg = 0;
+    var jawab = [];
+    var selesai = false;
+
+    // ============================================================
+    // FUNGSI RENDER GRID
+    // ============================================================
+    function renderGrid(id, data) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var h = '';
+        for (var i = 0; i < data.length; i++) {
+            h += '<div class="row">';
+            h += '<div class="col"><span class="no">' + (i + 1) + '</span></div>';
+            h += '<div class="col"><span class="huruf2">' + data[i][0] + '</span></div>';
+            h += '<div class="col"><span class="arab">' + data[i][1] + '</span></div>';
+            h += '<div class="col"><span class="baca">' + data[i][2] + '</span></div>';
+            h += '</div>';
+        }
+        el.innerHTML = h;
+    }
+
+    // ============================================================
+    // NAVIGASI
+    // ============================================================
+    function masukBelajar() {
+        var input = document.getElementById('namaInput');
+        var n = input.value.trim();
+        if (n === '') { alert('Sila masukkan nama.'); input.focus(); return; }
+        nama = n;
+        document.getElementById('pageWelcome').classList.add('hidden');
+        document.getElementById('pageBelajar').classList.remove('hidden');
+        document.getElementById('namaDisplay').innerHTML = '👤 ' + nama;
+        renderGrid('nunRows', nun);
+        renderGrid('tanwinRows', tanwin);
+    }
+
+    function balikWelcome() {
+        document.getElementById('pageBelajar').classList.add('hidden');
+        document.getElementById('pageKuiz').classList.add('hidden');
+        document.getElementById('pageWelcome').classList.remove('hidden');
+    }
+
+    function balikBelajar() {
+        document.getElementById('pageKuiz').classList.add('hidden');
+        document.getElementById('pageBelajar').classList.remove('hidden');
+    }
+
+    function mulaiKuiz() {
+        document.getElementById('pageBelajar').classList.add('hidden');
+        document.getElementById('pageKuiz').classList.remove('hidden');
+        document.getElementById('namaDisplayKuiz').innerHTML = '👤 ' + nama;
+        skrg = 0;
+        jawab = [];
+        selesai = false;
+        document.getElementById('kuizResult').classList.add('hidden');
+        document.getElementById('kuizNav').classList.remove('hidden');
+        renderSoalan();
+    }
+
+    function ulangKuiz() { mulaiKuiz(); }
+
+    // ============================================================
+    // KUIZ
+    // ============================================================
+    function renderSoalan() {
+        if (selesai) return;
+        var el = document.getElementById('kuizContainer');
+        var s = soal[skrg];
+        if (!s) { tamat(); return; }
+
+        var h = '<div class="quiz-item"><div class="q">Soalan ' + (skrg + 1) + '/' + soal.length + ' (5 markah) · ' + s[0] + '</div>';
+        for (var i = 1; i <= 4; i++) {
+            var cls = 'opt';
+            if (jawab[skrg] === i - 1) cls += ' sel';
+            h += '<div class="' + cls + '" onclick="pilih(' + (i - 1) + ')">' + String.fromCharCode(64 + i) + '. ' + s[i] + '</div>';
+        }
+        h += '</div>';
+        el.innerHTML = h;
+
+        var btn = document.getElementById('btnNext');
+        btn.textContent = (skrg === soal.length - 1) ? '✅ Lihat Keputusan' : 'Seterusnya →';
+        btn.style.opacity = (jawab[skrg] !== undefined) ? '1' : '0.6';
+    }
+
+    function pilih(idx) {
+        if (selesai) return;
+        jawab[skrg] = idx;
+        renderSoalan();
+    }
+
+    function nextSoalan() {
+        if (selesai) return;
+        if (jawab[skrg] === undefined) { alert('Sila pilih jawapan.'); return; }
+        if (skrg === soal.length - 1) { tamat(); } else { skrg++; renderSoalan(); }
+    }
+
+    function tamat() {
+        selesai = true;
+        document.getElementById('kuizNav').classList.add('hidden');
+
+        var betul = 0;
+        for (var i = 0; i < soal.length; i++) {
+            if (jawab[i] === soal[i][5]) betul++;
+        }
+
+        var markah = betul * 5;
+
+        // TUNJUK SIJIL
+        document.getElementById('sijilNama').innerHTML = nama;
+        document.getElementById('sijilMarkah').innerHTML = markah;
+        document.getElementById('sijilBetul').innerHTML = betul;
+
+        var now = new Date();
+        var tarikh = now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear();
+        document.getElementById('sijilTarikh').innerHTML = tarikh;
+
+        var statusEl = document.getElementById('sijilStatus');
+        if (markah >= 40) {
+            statusEl.innerHTML = '🌟 LULUS CEMERLANG';
+            statusEl.className = 'sijil-status lulus';
+        } else if (markah >= 30) {
+            statusEl.innerHTML = '✅ LULUS';
+            statusEl.className = 'sijil-status lulus';
+        } else {
+            statusEl.innerHTML = '📖 PERLU ULANG KAJI';
+            statusEl.className = 'sijil-status gagal';
+        }
+
+        document.getElementById('kuizResult').classList.remove('hidden');
+        document.getElementById('sijil').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
